@@ -7,22 +7,46 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>Student Service Portal</h1>
-    </header>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="services.html">Services</a>
-        <a href="contact.html">Contact</a>
-        <a href="login.html">Login</a>
-        <a href="admin.html">Admin</a>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">StudentPortal</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html">Login</a>
+                <a href="admin.html">Admin</a>
+            </div>
+        </div>
     </nav>
-    <div class="container">
-        <h2>About the Portal</h2>
-        <p>The Student Service Portal is a unified platform created to bridge the gap between students and academic services. Our goal is to streamline communications and provide a one-stop-shop for everything a student might need during their academic journey.</p>
-        <p>From admissions to results, we ensure that every student has access to the tools they need for success. This portal is built with a focus on usability and accessibility, ensuring a smooth experience for all users.</p>
-        <p>Join us as we continue to evolve and provide better services for the student community.</p>
+
+    <div class="main-container">
+        <header style="text-align: center; margin-bottom: 4rem;">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Empowering Students</h1>
+            <p style="color: var(--text-muted); font-size: 1.2rem;">Our mission is to simplify every administrative step of your academic journey.</p>
+        </header>
+
+        <section class="grid">
+            <div class="card" style="grid-column: span 2;">
+                <h2>Our Vision</h2>
+                <p>The Student Service Portal is a unified platform created to bridge the gap between students and academic services. Our goal is to streamline communications and provide a one-stop-shop for everything a student might need during their academic journey.</p>
+                <p style="margin-top: 1rem;">We believe that technology should remove barriers, not create them. That's why we've built a portal that is as intuitive as it is powerful.</p>
+            </div>
+            <div class="card">
+                <h2>Our Values</h2>
+                <ul>
+                    <li style="margin-bottom: 0.5rem;">Accessibility for all</li>
+                    <li style="margin-bottom: 0.5rem;">Data Integrity</li>
+                    <li style="margin-bottom: 0.5rem;">User-Centric Design</li>
+                    <li>Continuous Innovation</li>
+                </ul>
+            </div>
+        </section>
     </div>
+
+    <footer>
+        <p>&copy; 2026 Student Service Portal. All rights reserved.</p>
+    </footer>
 </body>
 </html>

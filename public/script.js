@@ -11,8 +11,12 @@ if (contactForm) {
         };
 
         const responseMessage = document.getElementById('responseMessage');
+        const submitBtn = contactForm.querySelector('button');
 
         try {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
             const response = await fetch('/submit', {
                 method: 'POST',
                 headers: {
@@ -24,17 +28,20 @@ if (contactForm) {
             const result = await response.json();
             
             if (result.success) {
-                responseMessage.textContent = 'Message sent successfully!';
-                responseMessage.style.color = '#1abc9c';
+                responseMessage.textContent = '✓ Message sent successfully!';
+                responseMessage.style.color = '#10b981';
                 contactForm.reset();
             } else {
-                responseMessage.textContent = 'Error: ' + result.error;
-                responseMessage.style.color = '#e74c3c';
+                responseMessage.textContent = '✕ Error: ' + result.error;
+                responseMessage.style.color = '#ef4444';
             }
         } catch (error) {
             console.error('Error submitting form:', error);
-            responseMessage.textContent = 'An error occurred. Please try again later.';
-            responseMessage.style.color = '#e74c3c';
+            responseMessage.textContent = '✕ An error occurred. Please try again.';
+            responseMessage.style.color = '#ef4444';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Message';
         }
     });
 }
@@ -49,15 +56,18 @@ if (loginForm) {
         const passwordInput = document.getElementById('password').value;
         const loginMessage = document.getElementById('loginMessage');
 
-        // Hardcoded credentials as requested
         const validUsername = 'admin';
         const validPassword = 'password123';
 
         if (usernameInput === validUsername && passwordInput === validPassword) {
-            // Redirect to admin page
-            window.location.href = 'admin.html';
+            loginMessage.textContent = '✓ Login successful! Redirecting...';
+            loginMessage.style.color = '#10b981';
+            setTimeout(() => {
+                window.location.href = 'admin.html';
+            }, 1000);
         } else {
-            loginMessage.textContent = 'Invalid username or password.';
+            loginMessage.textContent = '✕ Invalid username or password.';
+            loginMessage.style.color = '#ef4444';
         }
     });
 }
@@ -71,26 +81,26 @@ async function fetchSubmissions() {
         const response = await fetch('/getData');
         const submissions = await response.json();
 
-        tableBody.innerHTML = ''; // Clear previous entries
+        tableBody.innerHTML = '';
 
         if (submissions.length === 0) {
-            tableBody.innerHTML = '<tr><td colspan="5" style="text-align: center;">No submissions yet.</td></tr>';
+            tableBody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #64748b; padding: 3rem;">No submissions found yet.</td></tr>';
             return;
         }
 
-        submissions.forEach(sub => {
+        submissions.reverse().forEach(sub => {
             const row = document.createElement('tr');
             row.innerHTML = `
-                <td>${sub.id}</td>
-                <td>${sub.name}</td>
-                <td>${sub.email}</td>
-                <td>${sub.message}</td>
-                <td>${new Date(sub.date).toLocaleString()}</td>
+                <td style="font-weight: 600; color: #4f46e5;">#${sub.id.toString().slice(-4)}</td>
+                <td style="font-weight: 500;">${sub.name}</td>
+                <td><a href="mailto:${sub.email}" style="color: #6366f1; text-decoration: none;">${sub.email}</a></td>
+                <td style="color: #475569; max-width: 300px;">${sub.message}</td>
+                <td style="color: #94a3b8; font-size: 0.85rem;">${new Date(sub.date).toLocaleDateString()} ${new Date(sub.date).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</td>
             `;
             tableBody.appendChild(row);
         });
     } catch (error) {
         console.error('Error fetching submissions:', error);
-        tableBody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: red;">Failed to load data.</td></tr>';
+        tableBody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #ef4444; padding: 3rem;">Failed to load data. Please refresh.</td></tr>';
     }
 }

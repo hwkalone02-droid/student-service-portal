@@ -6,21 +6,31 @@
     <title>Admin Dashboard - Student Service Portal</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body onload="fetchSubmissions()">
-    <header>
-        <h1>Admin Dashboard</h1>
-    </header>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="services.html">Services</a>
-        <a href="contact.html">Contact</a>
-        <a href="login.html">Login</a>
-        <a href="admin.html">Admin</a>
+<body onload="fetchSubmissions()" style="background-color: #f1f5f9;">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">AdminPanel</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html">Login</a>
+                <a href="admin.html" class="active">Admin</a>
+            </div>
+        </div>
     </nav>
-    <div class="container" style="max-width: 1000px;">
-        <h2>Contact Form Submissions</h2>
-        <div id="adminContent">
+
+    <div class="main-container">
+        <header style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h1 style="font-size: 2rem;">Dashboard Overview</h1>
+                <p style="color: var(--text-muted);">Manage all student inquiries and submissions.</p>
+            </div>
+            <a href="login.html" class="cta-button" style="background: #e74c3c; padding: 0.6rem 1.5rem; font-size: 0.9rem;">Logout</a>
+        </header>
+
+        <div class="table-container">
             <table class="admin-table">
                 <thead>
                     <tr>
@@ -37,6 +47,10 @@
             </table>
         </div>
     </div>
+
+    <footer>
+        <p>&copy; 2026 Student Service Portal. Admin Dashboard.</p>
+    </footer>
     <script src="script.js"></script>
 </body>
 </html>

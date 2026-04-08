@@ -7,35 +7,62 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>Student Service Portal</h1>
-    </header>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="services.html">Services</a>
-        <a href="contact.html">Contact</a>
-        <a href="login.html">Login</a>
-        <a href="admin.html">Admin</a>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">StudentPortal</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html" class="active">Services</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html">Login</a>
+                <a href="admin.html">Admin</a>
+            </div>
+        </div>
     </nav>
-    <div class="container">
-        <h2>Our Services</h2>
-        <div class="service-card">
-            <h3>Admissions</h3>
-            <p>We provide detailed information about the admission process, including requirements and deadlines.</p>
-        </div>
-        <div class="service-card">
-            <h3>Academic Results</h3>
-            <p>Access your semester results and overall academic performance records securely.</p>
-        </div>
-        <div class="service-card">
-            <h3>Student Support</h3>
-            <p>Need help? Our student support team is available to assist with any queries or issues.</p>
-        </div>
-        <div class="service-card">
-            <h3>Library Services</h3>
-            <p>Explore our vast collection of online and physical resources for your studies.</p>
-        </div>
+
+    <div class="main-container">
+        <header style="text-align: center; margin-bottom: 3rem;">
+            <h1>Our Premium Services</h1>
+            <p>We provide everything you need for a successful academic journey.</p>
+        </header>
+
+        <section class="grid">
+            <div class="card">
+                <div class="card-icon">🎓</div>
+                <h3>Admissions</h3>
+                <p>Simple and fast application process with real-time status tracking.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Academic Results</h3>
+                <p>Instantly view your grades, semester-wise results, and performance trends.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤝</div>
+                <h3>Student Support</h3>
+                <p>24/7 assistance for academic and administrative queries.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📚</div>
+                <h3>E-Library</h3>
+                <p>Access thousands of academic journals and digital books from your dashboard.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">💰</div>
+                <h3>Scholarships</h3>
+                <p>Check your eligibility and apply for various merit-based financial aids.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏢</div>
+                <h3>Career Portal</h3>
+                <p>Explore internship opportunities and full-time job placements.</p>
+            </div>
+        </section>
     </div>
+
+    <footer>
+        <p>&copy; 2026 Student Service Portal. All rights reserved.</p>
+    </footer>
 </body>
 </html>

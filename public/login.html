@@ -6,31 +6,50 @@
     <title>Login - Student Service Portal</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <header>
-        <h1>Student Service Portal</h1>
-    </header>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="services.html">Services</a>
-        <a href="contact.html">Contact</a>
-        <a href="login.html">Login</a>
-        <a href="admin.html">Admin</a>
+<body style="background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">StudentPortal</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html" class="active">Login</a>
+                <a href="admin.html">Admin</a>
+            </div>
+        </div>
     </nav>
-    <div class="container">
-        <h2>Admin Login</h2>
-        <form id="loginForm">
-            <label for="username">Username:</label>
-            <input type="text" id="username" name="username" placeholder="Enter username" required>
 
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" placeholder="Enter password" required>
+    <div class="main-container" style="display: flex; align-items: center; justify-content: center;">
+        <div class="form-card" style="width: 100%; max-width: 400px; padding: 4rem 3rem;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Welcome Back</h1>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Please enter your admin credentials</p>
+            </div>
 
-            <button type="submit">Login</button>
-        </form>
-        <div id="loginMessage" style="margin-top: 1rem; color: #e74c3c; font-weight: bold;"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="admin" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" style="margin-top: 1rem;">Sign In</button>
+            </form>
+            <div id="loginMessage" style="margin-top: 1.5rem; text-align: center; color: #e74c3c; font-size: 0.9rem; font-weight: 500;"></div>
+            
+            <p style="text-align: center; margin-top: 2rem; font-size: 0.85rem; color: var(--text-muted);">
+                Test Credentials: <br>
+                <strong>admin / password123</strong>
+            </p>
+        </div>
     </div>
+
     <script src="script.js"></script>
 </body>
 </html>
